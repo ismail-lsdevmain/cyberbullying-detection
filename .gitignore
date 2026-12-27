@@ -33,3 +33,7 @@ pandoc-3.1.11/
 !README.md
 deployment/
 .~lock*
+
+# Local raw dataset and partial training output
+cyberbullying_tweets.csv
+results_partial.json

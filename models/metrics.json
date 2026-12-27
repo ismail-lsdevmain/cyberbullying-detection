@@ -1,0 +1,491 @@
+{
+  "data": {
+    "raw_rows": 47692,
+    "raw_labels": {
+      "religion": 7998,
+      "age": 7992,
+      "gender": 7973,
+      "ethnicity": 7961,
+      "not_cyberbullying": 7945,
+      "other_cyberbullying": 7823
+    },
+    "sha256": "2e88deb41537cab09e9490f659c6c5d9e0ce9ebe9396f1329b7c5685cb3796b3",
+    "empty_or_missing": 338,
+    "conflicting_rows": 3175,
+    "duplicate_rows": 754,
+    "used_rows": 43425,
+    "class_counts": {
+      "cyberbullying": 37241,
+      "not_cyberbullying": 6184
+    },
+    "mean_words_raw": 24.798503166378815,
+    "mean_words_cleaned": 23.687875647668395,
+    "train_rows": 34740,
+    "test_rows": 8685,
+    "train_counts": {
+      "cyberbullying": 29793,
+      "not_cyberbullying": 4947
+    },
+    "test_counts": {
+      "cyberbullying": 7448,
+      "not_cyberbullying": 1237
+    },
+    "sklearn_version": "1.8.0",
+    "features": 5000,
+    "train_shape": [
+      34740,
+      5000
+    ],
+    "test_shape": [
+      8685,
+      5000
+    ],
+    "sparsity": 0.9978040817501439,
+    "word_counts": {
+      "actually": 394,
+      "amp": 1854,
+      "ass": 2167,
+      "bad": 671,
+      "bc": 354,
+      "believe": 427,
+      "best": 289,
+      "better": 458,
+      "big": 298,
+      "bitch": 1605,
+      "bitches": 378,
+      "black": 2147,
+      "boys": 275,
+      "bullied": 3618,
+      "bullies": 1276,
+      "bully": 2546,
+      "bullying": 417,
+      "called": 1185,
+      "calling": 436,
+      "care": 312,
+      "cause": 344,
+      "christian": 1175,
+      "christians": 490,
+      "colored": 384,
+      "come": 390,
+      "country": 495,
+      "day": 553,
+      "did": 966,
+      "didn": 288,
+      "didnt": 495,
+      "disgusting": 512,
+      "does": 531,
+      "doesnt": 496,
+      "doing": 444,
+      "don": 843,
+      "dont": 2301,
+      "dumb": 4240,
+      "face": 308,
+      "fact": 270,
+      "fat": 266,
+      "feel": 468,
+      "female": 702,
+      "feminazi": 263,
+      "friend": 327,
+      "friends": 579,
+      "fuck": 4518,
+      "fucking": 1246,
+      "funny": 708,
+      "gay": 2989,
+      "gays": 299,
+      "getting": 454,
+      "girl": 2106,
+      "girls": 2183,
+      "god": 537,
+      "going": 667,
+      "gonna": 319,
+      "good": 820,
+      "got": 1233,
+      "group": 292,
+      "guy": 462,
+      "guys": 421,
+      "hate": 976,
+      "having": 326,
+      "hell": 334,
+      "help": 293,
+      "hes": 403,
+      "high": 3995,
+      "hindu": 281,
+      "hindus": 275,
+      "hope": 304,
+      "humanity": 445,
+      "idiot": 1562,
+      "idiots": 1153,
+      "im": 2324,
+      "india": 407,
+      "isis": 481,
+      "islam": 845,
+      "islamic": 1004,
+      "isnt": 340,
+      "ive": 374,
+      "jihad": 427,
+      "joke": 1475,
+      "jokes": 2731,
+      "just": 3176,
+      "kid": 336,
+      "kids": 555,
+      "kill": 348,
+      "killed": 279,
+      "kind": 293,
+      "know": 1645,
+      "left": 278,
+      "let": 502,
+      "life": 613,
+      "like": 4308,
+      "literally": 318,
+      "little": 358,
+      "lmao": 295,
+      "lol": 723,
+      "look": 673,
+      "lot": 415,
+      "love": 690,
+      "mad": 387,
+      "make": 1124,
+      "makes": 435,
+      "making": 540,
+      "man": 874,
+      "matter": 279,
+      "mean": 669,
+      "men": 740,
+      "middle": 663,
+      "muslim": 1855,
+      "muslims": 1864,
+      "need": 716,
+      "negro": 431,
+      "new": 354,
+      "nigga": 336,
+      "nigger": 3453,
+      "niggers": 1038,
+      "obama": 955,
+      "oh": 492,
+      "ok": 389,
+      "old": 410,
+      "past": 665,
+      "people": 3538,
+      "person": 562,
+      "point": 310,
+      "ppl": 455,
+      "pretty": 315,
+      "problem": 276,
+      "quran": 499,
+      "racism": 660,
+      "racist": 765,
+      "radical": 889,
+      "rape": 3242,
+      "read": 367,
+      "real": 458,
+      "really": 980,
+      "reason": 262,
+      "religion": 442,
+      "remember": 350,
+      "right": 1339,
+      "rights": 302,
+      "rt": 2631,
+      "said": 992,
+      "say": 1333,
+      "saying": 622,
+      "says": 329,
+      "school": 6624,
+      "schools": 284,
+      "sexist": 786,
+      "shit": 1084,
+      "shut": 300,
+      "sorry": 310,
+      "stand": 262,
+      "stop": 709,
+      "stupid": 550,
+      "support": 980,
+      "sure": 296,
+      "talk": 422,
+      "talking": 398,
+      "tell": 512,
+      "terrorism": 900,
+      "terrorist": 575,
+      "terrorists": 519,
+      "thats": 693,
+      "theyre": 269,
+      "thing": 563,
+      "things": 465,
+      "think": 1453,
+      "thought": 322,
+      "time": 966,
+      "today": 338,
+      "told": 390,
+      "trump": 497,
+      "try": 374,
+      "trying": 401,
+      "twitter": 399,
+      "ugly": 383,
+      "understand": 269,
+      "ur": 1175,
+      "use": 477,
+      "used": 489,
+      "using": 275,
+      "ve": 293,
+      "want": 986,
+      "way": 728,
+      "went": 355,
+      "white": 1730,
+      "woman": 1097,
+      "women": 1130,
+      "word": 487,
+      "work": 306,
+      "world": 627,
+      "wrong": 383,
+      "yall": 338,
+      "yeah": 355,
+      "year": 376,
+      "years": 649,
+      "yes": 432,
+      "youre": 757
+    }
+  },
+  "models": {
+    "Naive Bayes": {
+      "accuracy": 0.8823258491652274,
+      "precision": 0.8734288383402675,
+      "recall": 0.8823258491652274,
+      "f1": 0.8533401307717434,
+      "macro_f1": 0.6478260931668008,
+      "cv_mean": 0.8819516407599309,
+      "cv_std": 0.0008312912537820366,
+      "cv_scores": [
+        0.8824122049510651,
+        0.8812607944732297,
+        0.8828439838802533,
+        0.880685089234312,
+        0.8825561312607945
+      ],
+      "fit_seconds": 3.8841978130000143,
+      "confusion_matrix": [
+        [
+          288,
+          949
+        ],
+        [
+          73,
+          7375
+        ]
+      ],
+      "classification_report": {
+        "not_cyberbullying": {
+          "precision": 0.7977839335180056,
+          "recall": 0.232821341956346,
+          "f1-score": 0.360450563204005,
+          "support": 1237.0
+        },
+        "cyberbullying": {
+          "precision": 0.8859923113887554,
+          "recall": 0.9901987110633728,
+          "f1-score": 0.9352016231295968,
+          "support": 7448.0
+        },
+        "accuracy": 0.8823258491652274,
+        "macro avg": {
+          "precision": 0.8418881224533805,
+          "recall": 0.6115100265098594,
+          "f1-score": 0.6478260931668008,
+          "support": 8685.0
+        },
+        "weighted avg": {
+          "precision": 0.8734288383402675,
+          "recall": 0.8823258491652274,
+          "f1-score": 0.8533401307717434,
+          "support": 8685.0
+        }
+      },
+      "examples": [
+        {
+          "text": "You are so stupid and ugly, nobody likes you",
+          "prediction": "cyberbullying",
+          "model_probability": 0.956108965144526
+        },
+        {
+          "text": "Great job on your presentation today!",
+          "prediction": "cyberbullying",
+          "model_probability": 0.713260091799246
+        },
+        {
+          "text": "I hate you, go kill yourself",
+          "prediction": "cyberbullying",
+          "model_probability": 0.9121653262892334
+        },
+        {
+          "text": "Thanks for helping me with my homework",
+          "prediction": "cyberbullying",
+          "model_probability": 0.593595206532832
+        }
+      ]
+    },
+    "SVM": {
+      "accuracy": 0.8873920552677029,
+      "precision": 0.8791840842845745,
+      "recall": 0.8873920552677029,
+      "f1": 0.8820900946544005,
+      "macro_f1": 0.7482263655112216,
+      "cv_mean": 0.8848301669545193,
+      "cv_std": 0.0008606745185795249,
+      "cv_scores": [
+        0.8857225100748417,
+        0.8857225100748417,
+        0.8835636154289004,
+        0.8841393206678181,
+        0.8850028785261946
+      ],
+      "fit_seconds": 5.088593250000031,
+      "confusion_matrix": [
+        [
+          625,
+          612
+        ],
+        [
+          366,
+          7082
+        ]
+      ],
+      "classification_report": {
+        "not_cyberbullying": {
+          "precision": 0.6306760847628657,
+          "recall": 0.5052546483427648,
+          "f1-score": 0.5610412926391383,
+          "support": 1237.0
+        },
+        "cyberbullying": {
+          "precision": 0.920457499350143,
+          "recall": 0.950859291084855,
+          "f1-score": 0.9354114383833048,
+          "support": 7448.0
+        },
+        "accuracy": 0.8873920552677029,
+        "macro avg": {
+          "precision": 0.7755667920565044,
+          "recall": 0.72805696971381,
+          "f1-score": 0.7482263655112216,
+          "support": 8685.0
+        },
+        "weighted avg": {
+          "precision": 0.8791840842845745,
+          "recall": 0.8873920552677029,
+          "f1-score": 0.8820900946544005,
+          "support": 8685.0
+        }
+      }
+    },
+    "Logistic Regression": {
+      "accuracy": 0.8923431203223949,
+      "precision": 0.8817759156882332,
+      "recall": 0.8923431203223949,
+      "f1": 0.8749304766358205,
+      "macro_f1": 0.7118084103653612,
+      "cv_mean": 0.8890328151986182,
+      "cv_std": 0.001739068217270352,
+      "cv_scores": [
+        0.8887449625791595,
+        0.8890328151986183,
+        0.8893206678180772,
+        0.8862982153137594,
+        0.8917674150834772
+      ],
+      "fit_seconds": 6.482173873000022,
+      "confusion_matrix": [
+        [
+          438,
+          799
+        ],
+        [
+          136,
+          7312
+        ]
+      ],
+      "classification_report": {
+        "not_cyberbullying": {
+          "precision": 0.7630662020905923,
+          "recall": 0.35408245755860956,
+          "f1-score": 0.48371065709552735,
+          "support": 1237.0
+        },
+        "cyberbullying": {
+          "precision": 0.9014918012575515,
+          "recall": 0.9817400644468314,
+          "f1-score": 0.9399061636351951,
+          "support": 7448.0
+        },
+        "accuracy": 0.8923431203223949,
+        "macro avg": {
+          "precision": 0.8322790016740719,
+          "recall": 0.6679112610027205,
+          "f1-score": 0.7118084103653612,
+          "support": 8685.0
+        },
+        "weighted avg": {
+          "precision": 0.8817759156882332,
+          "recall": 0.8923431203223949,
+          "f1-score": 0.8749304766358205,
+          "support": 8685.0
+        }
+      }
+    },
+    "Random Forest": {
+      "accuracy": 0.8928036845135291,
+      "precision": 0.881194472180731,
+      "recall": 0.8928036845135291,
+      "f1": 0.8812428520958835,
+      "macro_f1": 0.7350018538351971,
+      "cv_mean": 0.8903857225100749,
+      "cv_std": 0.0011642917913734557,
+      "cv_scores": [
+        0.8894645941278065,
+        0.891335636154289,
+        0.8919113413932067,
+        0.8887449625791595,
+        0.8904720782959125
+      ],
+      "fit_seconds": 19.093928893999987,
+      "confusion_matrix": [
+        [
+          526,
+          711
+        ],
+        [
+          220,
+          7228
+        ]
+      ],
+      "classification_report": {
+        "not_cyberbullying": {
+          "precision": 0.7050938337801609,
+          "recall": 0.42522231204527083,
+          "f1-score": 0.5305093292990418,
+          "support": 1237.0
+        },
+        "cyberbullying": {
+          "precision": 0.9104421211739514,
+          "recall": 0.9704618689581096,
+          "f1-score": 0.9394943783713524,
+          "support": 7448.0
+        },
+        "accuracy": 0.8928036845135291,
+        "macro avg": {
+          "precision": 0.8077679774770561,
+          "recall": 0.6978420905016902,
+          "f1-score": 0.7350018538351971,
+          "support": 8685.0
+        },
+        "weighted avg": {
+          "precision": 0.881194472180731,
+          "recall": 0.8928036845135291,
+          "f1-score": 0.8812428520958835,
+          "support": 8685.0
+        }
+      }
+    }
+  },
+  "demo_model": "Naive Bayes",
+  "best_cv_model": "Random Forest",
+  "best_test_model": "Random Forest",
+  "majority_baseline": 0.8575705238917675
+}

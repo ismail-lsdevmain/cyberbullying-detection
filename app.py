@@ -5,10 +5,12 @@ Project: MCA Major Project, Amity University Online
 """
 
 import streamlit as st
-import pickle
-import re
-import string
+import json
+import joblib
 from pathlib import Path
+from train import clean as preprocess_text
+
+BASE = Path(__file__).resolve().parent
 
 # Page config
 st.set_page_config(
@@ -48,40 +50,20 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Text preprocessing function
-def preprocess_text(text):
-    """Clean and normalize text for prediction"""
-    # Convert to lowercase
-    text = text.lower()
-    
-    # Remove URLs
-    text = re.sub(r'http\S+|www\S+|https\S+', '', text, flags=re.MULTILINE)
-    
-    # Remove user mentions and hashtags
-    text = re.sub(r'@\w+|#\w+', '', text)
-    
-    # Remove punctuation
-    text = text.translate(str.maketrans('', '', string.punctuation))
-    
-    # Remove extra whitespace
-    text = ' '.join(text.split())
-    
-    return text
-
-# Load model (you'll need to create these files)
+# Load the revised pipeline and its actual evaluation metadata.
 @st.cache_resource
 def load_model():
-    """Load trained model and vectorizer"""
-    try:
-        # Try to load the model
-        with open('models/naive_bayes_model.pkl', 'rb') as f:
-            model = pickle.load(f)
-        with open('models/tfidf_vectorizer.pkl', 'rb') as f:
-            vectorizer = pickle.load(f)
-        return model, vectorizer
-    except FileNotFoundError:
-        st.error("⚠️ Model files not found. Please train the model first.")
-        return None, None
+    model_path = BASE / "models" / "naive_bayes_pipeline.joblib"
+    if not model_path.exists():
+        st.error("Model file not found. Run train.py first.")
+        return None
+    return joblib.load(model_path)
+
+def load_metrics():
+    path = BASE / "models" / "metrics.json"
+    if not path.exists():
+        return None
+    return json.loads(path.read_text())
 
 # Main app
 def main():
@@ -96,24 +78,32 @@ def main():
         Built as part of my MCA final year project to tackle 
         cyberbullying on social media platforms.
         
-        **Model Performance:**
-        - Accuracy: 92%
-        - Algorithm: Naive Bayes
-        - Training Data: 47,692 tweets
-        
         **Developer:** Mohd Ismail  
         **Email:** mdismailzzz02@gmail.com
-        **GitHub:** [mdismailweb](https://github.com/mdismailweb)
+        **GitHub:** [Project repository](https://github.com/ismail-lsdevmain/cyberbullying-detection)
         **University:** Amity University Online  
         **Year:** 2025-26
         """)
         
+        metrics = load_metrics()
+        if metrics:
+            data = metrics["data"]
+            demo = metrics["models"]["Naive Bayes"]
+            st.write(f"**Held-out accuracy:** {demo['accuracy']:.2%}")
+            st.write(f"**Algorithm:** Multinomial Naive Bayes (demo)")
+            st.write(f"**Source dataset:** {data['raw_rows']:,} tweets")
+            st.write(f"**Usable unique rows:** {data['used_rows']:,}")
+            st.write(f"**Training rows:** {data['train_rows']:,}")
+            st.caption("These figures describe a revised experiment, not a production safety guarantee.")
+        else:
+            st.caption("Evaluation metrics unavailable until training is run.")
+
         st.header("How to Use")
         st.write("""
         1. Type or paste text
         2. Click Analyze
         3. View results
-        4. Check confidence score
+        4. Check the model's estimated probability
         """)
         
         st.header("📝 Examples")
@@ -153,7 +143,7 @@ def main():
         - Direct messages
         - Tweets
         
-        **What it finds:**
+        **Examples of content it may flag:**
         - Insults
         - Threats
         - Harassment
@@ -164,22 +154,22 @@ def main():
     if analyze_button and user_input:
         with st.spinner("Analyzing text..."):
             # Load model
-            model, vectorizer = load_model()
-            
-            if model is not None and vectorizer is not None:
-                # Preprocess
+            model = load_model()
+
+            if model is not None:
                 cleaned_text = preprocess_text(user_input)
-                
-                # Predict
-                features = vectorizer.transform([cleaned_text])
-                prediction = model.predict(features)[0]
-                probabilities = model.predict_proba(features)[0]
-                
-                # Model has reversed labels: ['cyberbullying', 'not_cyberbullying']
-                # So we need to check the string value
-                is_cyberbullying = (prediction == 'cyberbullying')
-                confidence = probabilities[0] if is_cyberbullying else probabilities[1]
-                
+                if not cleaned_text:
+                    st.warning("No usable text remains after preprocessing.")
+                    return
+                if model["tfidf"].transform([cleaned_text]).nnz == 0:
+                    st.warning("No recognized vocabulary remains; the model cannot assess this text reliably.")
+                    return
+
+                prediction = model.predict([cleaned_text])[0]
+                probabilities = dict(zip(model.classes_, model.predict_proba([cleaned_text])[0]))
+                is_cyberbullying = prediction == 'cyberbullying'
+                confidence = probabilities[prediction]
+
                 # Display results
                 st.markdown("---")
                 st.subheader("📊 Analysis Results")
@@ -188,7 +178,7 @@ def main():
                     st.markdown(f"""
                     <div class="result-box cyberbullying">
                         <h2 style="color: #c62828; font-weight: bold;">⚠️ CYBERBULLYING DETECTED</h2>
-                        <h3 style="color: #d32f2f; font-weight: bold;">Confidence: {confidence*100:.1f}%</h3>
+                        <h3 style="color: #d32f2f; font-weight: bold;">Model probability: {confidence*100:.1f}%</h3>
                         <p style="color: #000; font-size: 16px;"><strong>This content appears harmful.</strong> You might want to:</p>
                         <ul style="color: #000; font-size: 15px;">
                             <li>Report it to moderators</li>
@@ -201,8 +191,8 @@ def main():
                     st.markdown(f"""
                     <div class="result-box safe">
                         <h2 style="color: #2e7d32; font-weight: bold;">✅ NO CYBERBULLYING DETECTED</h2>
-                        <h3 style="color: #388e3c; font-weight: bold;">Confidence: {confidence*100:.1f}%</h3>
-                        <p style="color: #000; font-size: 16px;">This text looks safe.</p>
+                        <h3 style="color: #388e3c; font-weight: bold;">Model probability: {confidence*100:.1f}%</h3>
+                        <p style="color: #000; font-size: 16px;">The model did not flag this text. This is not proof that it is safe.</p>
                     </div>
                     """, unsafe_allow_html=True)
                 
@@ -216,9 +206,10 @@ def main():
                         st.write("**Cleaned Text:**")
                         st.code(cleaned_text)
                     
+                    st.caption("Naive Bayes probabilities are not calibrated confidence scores.")
                     st.write("**Prediction Probabilities:**")
-                    st.write(f"- Cyberbullying: {probabilities[0]*100:.2f}%")
-                    st.write(f"- Not Cyberbullying: {probabilities[1]*100:.2f}%")
+                    st.write(f"- Cyberbullying: {probabilities['cyberbullying']*100:.2f}%")
+                    st.write(f"- Not Cyberbullying: {probabilities['not_cyberbullying']*100:.2f}%")
             else:
                 st.error("Model not loaded. Please check model files.")
     
@@ -236,3 +227,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -1,206 +1,56 @@
-# 🛡️ Cyberbullying Detection System
+# Cyberbullying Detection System
 
-An AI-powered web application that detects cyberbullying in social media text using Machine Learning.
+An AI-powered text classification demo built for the MCA AI/ML major project, Amity University Online (2025–26). Author: Mohd Ismail.
 
-![Python](https://img.shields.io/badge/Python-3.8+-blue)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.31-red)
-![Accuracy](https://img.shields.io/badge/Accuracy-92%25-success)
-![License](https://img.shields.io/badge/License-MIT-green)
-[![Live Demo](https://img.shields.io/badge/Demo-Click_Here-brightgreen)](https://cyberbullying-detection-ismail.streamlit.app/)
-[![Live Demo](https://img.shields.io/badge/Demo-Click_Here-brightgreen)](https://cyberbullying-detection-ismail.streamlit.app/)
+This repository is a maintained fork of the [original project](https://github.com/mdismailweb/cyberbullying-detection). The results below are from a revised reproducible experiment, rather than the original submission.
 
+## Revised evaluation
 
-## 📸 Screenshots
+| Source and split | Rows |
+| --- | ---: |
+| Source tweets | 47,692 |
+| Unique usable texts | 43,425 |
+| Training | 34,740 |
+| Held-out test | 8,685 |
 
-### Main Interface
-![Main Interface](screenshots/screenshot_main.png)
-The app provides a clean, user-friendly interface for analyzing social media text.
+| Model | Held-out accuracy | Weighted F1 | Macro F1 | 5-fold training CV accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| Naive Bayes | 88.23% | 85.33% | 64.78% | 88.20% |
+| SVM | 88.74% | 88.21% | 74.82% | 88.48% |
+| Logistic Regression | 89.23% | 87.49% | 71.18% | 88.90% |
+| Random Forest | 89.28% | 88.12% | 73.50% | 89.04% |
 
-### Detection Results
-Real-time detection with confidence scores and recommendations.
+Majority-class test accuracy: **85.76%**. Random Forest had the highest test accuracy; the original demo remains a Naive Bayes classifier. The data is imbalanced, and the demo is not a production moderation system. See [results.json](results.json) for exact counts, model metrics and confusion matrices, and [metrics.csv](metrics.csv) for the summary.
 
-## 🎯 Features
+## Reproduce
 
-- **Real-time Detection**: Instant analysis of social media text
-- **High Accuracy**: 92% accuracy using Multinomial Naive Bayes
-- **User-Friendly Interface**: Clean, intuitive web interface built with Streamlit
-- **Confidence Scores**: Shows prediction confidence for transparency
-- **Example Texts**: Pre-loaded examples to try
-- **Detailed Analysis**: View preprocessed text and probability scores
+1. Download the CSV from [Kaggle](https://www.kaggle.com/datasets/andrewmvd/cyberbullying-classification) (raw data is not included).
+2. Install dependencies: `pip install -r requirements.txt`.
+3. Run `python train.py cyberbullying_tweets.csv --out .`.
+4. Run `streamlit run app.py`.
+5. Run `python test_demo.py` to test the Streamlit UI.
 
-## 🚀 Try It Live
+The revised experiment maps five positive labels to one binary class, excludes empty/conflicting texts, deduplicates before splitting and fits TF-IDF within each training fold. The test set is held out. Model probabilities are not calibrated confidence scores.
 
-👉 **[Click Here to Open App](https://cyberbullying-detection-ismail.streamlit.app/)**
+## Files
 
-## 📊 Performance
+- `train.py` — data processing, training and evaluation.
+- `training_notebook.ipynb` — interactive experiment and results.
+- `app.py` — Streamlit demo loading the fitted model pipeline.
+- `models/` — fitted Naive Bayes pipeline and evaluation metadata.
+- `results.json`, `metrics.csv` — verified evaluation outputs.
+- `test_demo.py` — smoke test.
 
-- **Model**: Multinomial Naive Bayes
-- **Accuracy**: 92%
-- **Precision**: 91%
-- **Recall**: 93%
-- **F1-Score**: 92%
-- **Dataset**: 47,692 social media posts
+## Original deployment
 
-## 🛠️ Installation
+The [original Streamlit demo](https://cyberbullying-detection-ismail.streamlit.app/) remains linked to the previous repository and may display historical metrics. The revised fork has not been deployed to Streamlit Cloud.
 
-### Prerequisites
-- Python 3.8 or higher
-- pip
+## Academic details
 
-### Local Setup
+- Author: Mohd Ismail
+- Institution: Amity University Online
+- MCA specialization: Artificial Intelligence and Machine Learning
+- Session: 2025–26
+- Original project guide: Mr. Sahabe Alam, Senior Software Developer
 
-1. **Clone the repository**
-```bash
-git clone https://github.com/yourusername/cyberbullying-detection.git
-cd cyberbullying-detection
-```
-
-2. **Install dependencies**
-```bash
-pip install -r requirements.txt
-```
-
-3. **Run the app**
-```bash
-streamlit run app.py
-```
-
-4. **Open in browser**
-```
-http://localhost:8501
-```
-
-## 📁 Project Structure
-
-```
-cyberbullying-detection/
-├── app.py                      # Main Streamlit application
-├── training_notebook.ipynb     # Model training process
-├── requirements.txt            # Python dependencies
-├── models/
-│   ├── naive_bayes_model.pkl  # Trained ML model
-│   └── tfidf_vectorizer.pkl   # TF-IDF vectorizer
-├── README.md                   # This file
-└── LICENSE                     # MIT License
-```
-
-## 📓 Training Notebook
-
-Check out [`training_notebook.ipynb`](training_notebook.ipynb) to see the complete model training process:
-- Data preprocessing
-- Feature extraction (TF-IDF)
-- Model training (4 algorithms compared)
-- Performance evaluation
-- Model selection
-
-## 💡 How It Works
-
-1. **Text Preprocessing**
-   - Converts to lowercase
-   - Removes URLs, mentions, hashtags
-   - Removes punctuation
-   - Normalizes whitespace
-
-2. **Feature Extraction**
-   - TF-IDF (Term Frequency-Inverse Document Frequency)
-   - Converts text to numerical features
-
-3. **Classification**
-   - Multinomial Naive Bayes model
-   - Outputs: Cyberbullying / Not Cyberbullying
-   - Provides confidence score
-
-## 🎓 Academic Project
-
-This project was developed as part of:
-- **Program**: Master of Computer Applications (MCA)
-- **Institution**: Amity University Online
-- **Session**: 2025-2026
-- **Author**: Mohd Ismail
-- **Guide**: Mr. Sahabe Alam (Senior Software Developer)
-
-## 📖 Usage Example
-
-```python
-from app import preprocess_text, load_model
-
-# Load model
-model, vectorizer = load_model()
-
-# Analyze text
-text = "You're so ugly, nobody likes you"
-cleaned = preprocess_text(text)
-features = vectorizer.transform([cleaned])
-prediction = model.predict(features)[0]
-
-if prediction == 1:
-    print("⚠️ Cyberbullying detected!")
-else:
-    print("✅ Text is safe")
-```
-
-## 🌐 Deploy to Cloud
-
-### Option 1: Streamlit Cloud (Recommended - Free)
-
-1. Push code to GitHub
-2. Go to [share.streamlit.io](https://share.streamlit.io)
-3. Connect your GitHub repo
-4. Deploy!
-
-### Option 2: Heroku
-
-```bash
-# Install Heroku CLI
-heroku create your-app-name
-git push heroku main
-```
-
-### Option 3: Render
-
-1. Go to [render.com](https://render.com)
-2. Connect GitHub repo
-3. Select "Web Service"
-4. Deploy
-
-## 📝 Citation
-
-If you use this project, please cite:
-
-```bibtex
-@misc{ismail2026cyberbullying,
-  author = {Ismail, Mohd},
-  title = {Cyberbullying Detection in Social Media Using Machine Learning},
-  year = {2026},
-  institution = {Amity University Online},
-  type = {MCA Major Project}
-}
-```
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📧 Contact
-
-**Mohd Ismail**
-- Email: mdismailzzz02@gmail.com
-- GitHub: [@mdismailweb](https://github.com/mdismailweb)
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **Guide**: Mr. Sahabe Alam
-- **Institution**: Amity University Online
-- **Dataset**: Kaggle Cyberbullying Dataset
-- **Libraries**: scikit-learn, Streamlit, pandas, numpy
-
----
-
-<div align="center">
-  <p>Built with ❤️ for a safer internet</p>
-  <p>⭐ Star this repo if you found it helpful!</p>
-</div>
+License: MIT.
